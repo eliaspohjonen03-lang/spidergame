@@ -166,7 +166,9 @@ export type DealError = 'empty-stock' | 'empty-column';
 
 export function canDeal(s: Board): DealError | null {
   if (s.stock.length === 0) return 'empty-stock';
-  if (s.cols.some((c) => c.length === 0)) return 'empty-column';
+  // Tyhjä sarake estää jaon vain, jos pöydän kortit riittävät jokaiseen sarakkeeseen.
+  const onTable = s.cols.reduce((n, c) => n + c.length, 0);
+  if (onTable >= COLS && s.cols.some((c) => c.length === 0)) return 'empty-column';
   return null;
 }
 
@@ -242,7 +244,7 @@ export function hints(s: Board): Hint[] {
     (top ? out : toEmpty).push({ kind: 'move', move: m });
   }
   out.push(...toEmpty);
-  if (s.stock.length > 0 && !s.cols.some((c) => c.length === 0)) out.push({ kind: 'deal' });
+  if (!canDeal(s)) out.push({ kind: 'deal' });
   if (out.length === 0) out.push({ kind: 'none' });
   return out;
 }

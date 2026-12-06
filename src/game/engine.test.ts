@@ -127,6 +127,18 @@ describe('jako', () => {
     expect(deal(g)).toBeNull();
   });
 
+  it('sallii jaon tyhjistä sarakkeista huolimatta, jos kortteja on vähemmän kuin sarakkeita', () => {
+    const cols: Card[][] = Array.from({ length: 10 }, () => []);
+    cols[0] = [c(13, 0), c(12, 1)];
+    cols[3] = [c(4, 2)];
+    const g = state(cols, Array.from({ length: 10 }, () => c(5, 0, false)));
+    expect(canDeal(g)).toBeNull();
+    const n = deal(g)!;
+    expect(n.stock.length).toBe(0);
+    expect(n.cols.map((x) => x.length)).toEqual([3, 1, 1, 2, 1, 1, 1, 1, 1, 1]);
+    expect(hints(g).some((h) => h.kind === 'deal')).toBe(true);
+  });
+
   it('ei jaa tyhjästä pakasta', () => {
     expect(canDeal(state([]))).toBe('empty-stock');
   });

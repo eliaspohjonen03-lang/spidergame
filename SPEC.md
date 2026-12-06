@@ -25,6 +25,8 @@ Maiden tilalla ovat värisävyt.
 - Jakopakkaan jää 50 korttia. Jokainen jako antaa yhden kortin jokaiseen sarakkeeseen,
   joten jakoja on 5.
 - **Jakaminen ei onnistu, jos jokin sarake on tyhjä.** Peli kertoo syyn lyhyellä ilmoituksella.
+  Poikkeus: jos pöydällä on vähemmän kortteja kuin sarakkeita, kaikkia sarakkeita ei voi täyttää,
+  joten jakaminen onnistuu tyhjistä sarakkeista huolimatta.
 - Kortin voi siirtää kortin päälle, jonka numero on yhtä suurempi, sarjasta riippumatta.
 - Useamman kortin pinon voi siirtää kerralla vain, jos se on laskeva ja **samaa sarjaa**.
 - Tyhjään sarakkeeseen voi siirtää minkä tahansa kortin tai siirrettävän pinon.
