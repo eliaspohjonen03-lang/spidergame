@@ -144,6 +144,18 @@ describe('jako', () => {
   });
 });
 
+describe('jonon täydentäminen', () => {
+  it('ei julista häviötä, kun jonon voi täydentää saman maan jonoa katkaisemalla', () => {
+    const run = (from: number, to: number, suit: number) =>
+      Array.from({ length: from - to + 1 }, (_, i) => c(from - i, suit));
+    const cols: Card[][] = [run(13, 2, 0), [c(13, 1), c(3, 0), c(2, 0), c(1, 0)]];
+    for (let i = 2; i < 10; i++) cols.push([c(13, 2)]);
+    const g = state(cols);
+    expect(isLost(g)).toBe(false);
+    expect(hints(g).some((h) => h.kind === 'move' && h.move.from === 1 && h.move.index === 3 && h.move.to === 0)).toBe(true);
+  });
+});
+
 describe('kumoaminen', () => {
   it('palauttaa tilanteen ja maksaa siirron', () => {
     const g = state([[c(8, 1)], [c(7, 0)]]);

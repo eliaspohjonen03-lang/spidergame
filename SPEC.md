@@ -70,7 +70,7 @@ Pakassa on aina 8 jonoa, ja ne jaetaan sarjoille näin:
   ja kohde hehkuu. Jakopakan vihjeessä pakan ympärille tulee kehys. Jokainen painallus näyttää seuraavan siirron
   laudan järjestyksessä (sarakkeet vasemmalta oikealle, ensin päällimmäinen kortti, sitten
   pidemmät pinot), ja lopuksi jakopakan, jos jakaminen on mahdollista. Vihje ei arvioi siirtojen
-  hyvyyttä. Pois jätetään siirrot, jotka katkaisevat saman maan jonon (myös tyhjään sarakkeeseen),
+  hyvyyttä. Pois jätetään siirrot, jotka katkaisevat saman maan jonon (myös tyhjään sarakkeeseen) paitsi jos siirto täydentää valmiin jonon,
   sekä siirto samanarvoisen kortin päältä toisen päälle, paitsi jos kortti siirtyy eri maan päältä
   oman maansa päälle. Siirrot tyhjään sarakkeeseen ovat mukana, mutta ne näytetään
   vasta muiden siirtojen jälkeen.

@@ -217,12 +217,20 @@ export function isStuck(s: GameState): boolean {
   return s.status === 'playing' && s.stock.length === 0 && legalMoves(s).length === 0;
 }
 
+/** Täydentääkö siirto kohdesarakkeeseen valmiin 13 kortin jonon. */
+function completesRun(s: Board, m: Move): boolean {
+  const combined = [...s.cols[m.to], ...s.cols[m.from].slice(m.index)];
+  if (combined.length < 13) return false;
+  const start = combined.length - 13;
+  return combined[start].rank === 13 && isMovable(combined, start);
+}
+
 export type Hint = { kind: 'move'; move: Move } | { kind: 'deal' } | { kind: 'none' };
 
 /**
  * Kaikki vihjeenä näytettävät siirrot laudan järjestyksessä: sarakkeet vasemmalta oikealle,
  * sarakkeen sisällä päällimmäinen kortti ensin ja sitten pidemmät pinot, kohteet vasemmalta oikealle.
- * Pois jätetään siirrot, jotka katkaisevat saman maan jonon, sekä siirrot samanarvoisen kortin
+ * Pois jätetään siirrot, jotka katkaisevat saman maan jonon (paitsi jos siirto täydentää jonon), sekä siirrot samanarvoisen kortin
  * päältä toisen päälle, paitsi jos kortti siirtyy eri maan kortin päältä oman maansa päälle.
  * Siirrot tyhjiin sarakkeisiin tulevat muiden siirtojen jälkeen. Jako on viimeisenä.
  */
@@ -236,7 +244,7 @@ export function hints(s: Board): Hint[] {
     const target = s.cols[m.to];
     const top = target.length ? target[target.length - 1] : null;
     const sitsOnNatural = !!below && below.up && below.rank === card.rank + 1;
-    if (sitsOnNatural) {
+    if (sitsOnNatural && !completesRun(s, m)) {
       // Saman maan jonoa ei koskaan katkaista, ei myöskään tyhjään sarakkeeseen.
       if (below!.suit === card.suit) continue;
       if (top && top.suit !== card.suit) continue;
@@ -260,6 +268,7 @@ function hasUsefulMove(s: Board): boolean {
     const sameSuitTarget = !!top && top.suit === card.suit;
     const sitsOnNatural = !!below && below.up && below.rank === card.rank + 1;
     const sitsOnSameSuit = sitsOnNatural && below!.suit === card.suit;
+    if (completesRun(s, m)) return true;
     if (!top) {
       // Tyhjään sarakkeeseen: hyödyllinen vain, jos se paljastaa kortin.
       if (below && !below.up) return true;
